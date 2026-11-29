@@ -51,6 +51,8 @@
 - [워크스페이스 하네스 구현 진행](docs/workspace-harness-execution-tasks.md) — 읽기 전용 왕복 검증과 관리 하네스 후속 구현
 - [Windows Terminal 멀티 프로젝트 설정](docs/windows-terminal-workspace-guide.md) — 오케스트레이터와 프로젝트 터미널 배치·사용법
 - [Windows RN·Expo Android 긴 경로 오류](docs/windows-react-native-path-length.md) — 짧은 검증 경로, 순차 복사·설치와 소스·APK 비교 절차
+- [Expo·RN 아이콘 barrel이 번들을 키울 때](docs/react-native-metro-icon-barrel-shims.md) — Metro resolveRequest shim, 생성기·동기화 테스트, 소스맵 크기 집계
+- [로딩 상태가 만드는 재조회 무한 반복](docs/react-loading-state-refetch-loops.md) — 렌더마다 새 access 객체, 로딩 중 비우는 hook, 마운트 중복 재조회와 찾는 법
 - [Supabase Auth Admin과 기존 프로필 연결](docs/supabase-auth-admin-profile-linking.md) — INSERT 이후 서버 metadata UPDATE 순서, 신뢰 경계와 재연결 방지 검사
 - [docs/superpowers/specs/2026-06-12-ad-revenue-app-factory-design.md](docs/superpowers/specs/2026-06-12-ad-revenue-app-factory-design.md) — 광고 수익 앱 공장 설계
 
