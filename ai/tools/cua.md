@@ -8,7 +8,7 @@ tags:
   - desktop-automation
   - sandbox
 source: https://github.com/trycua/cua
-updated: 2026-10-22
+updated: 2026-12-02
 ---
 
 # Cua
@@ -87,6 +87,50 @@ Cua는 자체 범용 계획 Agent를 필수로 요구하지 않는다. Agent의 
 ## 결론
 
 우선순위는 Cua Driver와 Claude Code/Codex의 Windows PoC다. 독립 실행 환경이 필요해지면 SDK/CLI와 Spaces를 검토한다. 생산성, 안정성, 토큰 비용은 실측 전까지 확정하지 않는다.
+
+## Cua Driver 상세 분석 (2026-12-02)
+
+### 실행 구조
+
+Driver는 모델이나 계획 하니스가 아니라 GUI 실행 계층이다. 외부 Agent → Harness → MCP/CLI/SDK → Driver runtime → OS 접근성 및 입력 API → 대상 앱의 구조로 동작한다. 창의 접근성 트리와 스크린샷을 함께 관찰하고 PID 및 window ID로 대상을 지정한다.
+
+동작 전략은 접근성 요소 기반 백그라운드 → 좌표 기반 백그라운드 → 브라우저 DOM/CDP → 필요한 경우 포그라운드 순으로 전환하는 방식이다. effect, verified, escalation 등 결과를 확인하고 미확인 동작은 재관찰한다. stale element token은 스냅샷을 다시 얻어 해결한다. 설치 환경에 따라 독립 커서가 사용자 입력을 방해하지 않지만 모든 앱에서 보장되지는 않는다.
+
+### 플랫폼 및 제약
+
+| 환경 | 기술 및 제한 |
+|---|---|
+| Windows 10/11/Server | UI Automation, Win32; 로그인 세션 필요, Session 0 및 상위 권한 앱 제약 |
+| macOS 14+ | Accessibility, Quartz, ScreenCaptureKit; 접근성 및 화면 기록 권한 필요 |
+| Linux X11 | AT-SPI, X11; toolkit별 백그라운드 입력 제한 |
+| Linux Wayland | compositor별 지원; 가려진 창의 raw input은 일반적으로 제한 |
+
+Electron, Tauri, WPF, WinUI 3 지원 경로가 있으나 개별 동작은 테스트 필요. Chrome/Edge의 Windows 브라우저 제어는 DOM 및 백그라운드 입력을 지원한다. Firefox/Safari는 네이티브 접근성 및 좌표 경로를 사용한다.
+
+### 설치 및 연동
+
+공식 Windows PowerShell 설치 명령: `irm https://cua.ai/driver/install.ps1 | iex`. 조직 환경에서는 실행 전 스크립트와 배포 서명을 검토한다. macOS/Linux 설치는 공식 Quickstart 참조. MCP 실행 명령은 `cua-driver mcp`; CLI는 `cua-driver call <tool>`, SDK는 `CuaDriver.create()` 경로를 제공한다.
+
+### 보안 및 비용
+
+권한 정책은 runtime에서 MCP/CLI/SDK 공통으로 강제된다. 최소 권한, 테스트 전용 계정, 민감한 화면 캡처·로그 관리 및 변경 작업 승인 적용을 권장한다. Driver는 MIT이며 모델 사용 비용은 별도다. 선택적 cua-perception은 CPU 로컬 인식 기능이며 AGPL-3.0-only OmniParser 모델을 포함한다. 공식 측정에서 인식은 Windows 화면당 약 8~9초이며 전체 동작 지연과는 다르다. 전체 자동화 비용과 성공률은 미측정이다.
+
+### 실무 적용 제안
+
+API/CLI 우선 → 웹 DOM은 Playwright → 네이티브 GUI는 Cua Driver → 결과 검증. Excel 및 레거시 업무 앱, WPF UI 회귀 테스트, Coding Agent 빌드 후 GUI 검사에 PoC 가치가 있다. WinForms 및 UE5는 호환성을 별도로 검증한다. 기존 RPA를 즉시 대체하기보다 읽기 전용 작업부터 성공률, 입력 간섭, 처리 시간 및 민감정보 노출을 측정한다.
+
+Agent Desktop은 유사 실행 계층, PyAutoGUI는 전통적인 좌표 기반 자동화 대안이다. 본 조사에서는 비교 도구의 최신 기능 및 동일 조건 성능을 독립 검증하지 않았다.
+
+### 추가 출처
+
+- https://cua.ai/docs/cua-driver
+- https://cua.ai/docs/cua-driver/concepts/platform-support
+- https://cua.ai/docs/cua-driver/concepts/how-cua-driver-works
+- https://cua.ai/docs/cua-driver/quickstart
+- https://cua.ai/docs/cua-driver/guides/permissions
+- https://github.com/trycua/cua
+
+공식 문서 및 저장소 README 확인 기준이며 설치 실험, 개별 릴리스·이슈 및 전체 구현 코드는 미검증.
 
 ## 참고 자료
 
