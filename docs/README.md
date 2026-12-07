@@ -1,6 +1,7 @@
 # wiki 문서 규칙
 
 - 웹 리더 실행 안정성: [분석](runtime-hardening-analysis.md) · [설계](runtime-hardening-design.md) · [작업](runtime-hardening-tasks.md)
+- 웹 리더 검색·수집 성능: [분석](reader-search-sync-perf-analysis.md) · [설계](reader-search-sync-perf-design.md) · [작업](reader-search-sync-perf-tasks.md)
 
 ## 위키 웹 리더
 
