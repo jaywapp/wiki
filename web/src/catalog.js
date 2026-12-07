@@ -1,6 +1,16 @@
 export const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ko');
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titleCollator = new Intl.Collator('ko', {numeric:true});
+// Normalized search fields per document, reused across queries (documents are immutable after load).
+const searchFields = new WeakMap();
+function searchFieldsOf(doc) {
+  let fields = searchFields.get(doc);
+  if (!fields) {
+    fields = {title:normalize(doc.title),path:normalize(doc.path),text:normalize(doc.text),tags:normalize(doc.tags.join(' '))};
+    searchFields.set(doc, fields);
+  }
+  return fields;
+}
 export function filterDocuments(documents, {query='',folder='',tag='',sort='new'}={}) {
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
   const needsDate = !['title','reverse','relevance'].includes(sort);
@@ -9,8 +19,7 @@ export function filterDocuments(documents, {query='',folder='',tag='',sort='new'
     if (tag && !doc.tags.includes(tag)) return [];
     const dated = needsDate ? Date.parse(doc.updated) || 0 : 0;
     if (!terms.length) return [{doc,score:0,dated}];
-    const title = normalize(doc.title), path = normalize(doc.path);
-    const text = normalize(doc.text), tags = normalize(doc.tags.join(' '));
+    const {title,path,text,tags} = searchFieldsOf(doc);
     if (!terms.every(term => [title,path,text,tags].some(field => field.includes(term)))) return [];
     const score = terms.reduce((n,t) => n+(title.includes(t)?12:0)+(path.includes(t)?4:0)+(tags.includes(t)?6:0)+(text.includes(t)?1:0),0);
     return [{doc,score,dated}];

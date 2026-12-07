@@ -16,6 +16,7 @@ const CACHE_DIRECTORY = path.join(WEB_DIRECTORY, ".content-cache");
 const REPOSITORY_DIRECTORY = path.join(CACHE_DIRECTORY, "repository");
 const OUTPUT_FILE = path.join(WEB_DIRECTORY, "public", "content.json");
 const MAX_BUFFER = 64 * 1024 * 1024;
+const READ_CONCURRENCY = 8;
 
 async function runGit(args, options = {}) {
   const { stdout } = await execFile("git", args, {
@@ -119,8 +120,16 @@ async function main() {
   const files = await trackedMarkdownFiles(commit);
   if (files.length === 0) throw new Error(`No public Markdown documents found at ${commit}`);
 
-  const documents = [];
-  for (const filePath of files) documents.push(await readDocument(commit, filePath));
+  // Read documents with bounded concurrency; results keep the sorted file order.
+  const documents = new Array(files.length);
+  let nextIndex = 0;
+  async function readNext() {
+    while (nextIndex < files.length) {
+      const index = nextIndex++;
+      documents[index] = await readDocument(commit, files[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(READ_CONCURRENCY, files.length) }, readNext));
 
   const payload = {
     repository: REPOSITORY,
