@@ -12,6 +12,7 @@
 
 | 문서 | Status | Version | Updated | Tags |
 |---|---|---:|---|---|
+| [경충FC 카카오톡 참석 동기화 자동화 아키텍처](gyungchung-attendance-sync.md) | Idea | 0.1 | 2026-12-14 | gyungchung, kakaotalk, talk-calendar, attendance, automation, playwright, storage-state, supabase, chatbot, webhook |
 | [팀프레드 (TeamPread) — Google Sheets 기반 모임 관리](teampread.md) | Planning | 0.3 | 2026-11-06 | teampread, google-sheets, group-management, membership, accounting, attendance, serverless, subscription, ai-vision, mvp |
 | [짬 — 2011년 군 생활 육성 시뮬레이션](jjam.md) | Planning | 0.1 | 2026-10-28 | jjam, military, simulation, nostalgia, 2011, korean-army, game, leaderboard, mvp |
 | [고정지출 알림 앱](fixed-expense-notification-app.md) | Planning | 0.1 | 2026-10-28 | android, personal-finance, fixed-expenses, salary, budget, notification, mvp |
