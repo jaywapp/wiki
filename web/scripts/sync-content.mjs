@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 import { parseDocument, shouldIncludeDocument } from "./content.mjs";
+import { writeSplitContent } from "./split-content.mjs";
 
 const execFile = promisify(execFileCallback);
 const REPOSITORY = "jaywapp/wiki";
@@ -15,6 +16,7 @@ const WEB_DIRECTORY = path.resolve(SCRIPT_DIRECTORY, "..");
 const CACHE_DIRECTORY = path.join(WEB_DIRECTORY, ".content-cache");
 const REPOSITORY_DIRECTORY = path.join(CACHE_DIRECTORY, "repository");
 const OUTPUT_FILE = path.join(WEB_DIRECTORY, "public", "content.json");
+const DATA_DIRECTORY = path.join(WEB_DIRECTORY, "public", "data");
 const MAX_BUFFER = 64 * 1024 * 1024;
 const READ_CONCURRENCY = 8;
 
@@ -140,6 +142,7 @@ async function main() {
   };
   await mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
   await writeFile(OUTPUT_FILE, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  await writeSplitContent(payload, DATA_DIRECTORY);
   console.log(`Indexed ${documents.length} documents from ${REPOSITORY}@${commit}.`);
 }
 

@@ -1,11 +1,10 @@
 import { escapeHtml as e } from './catalog.js';
 import { renderMarkdown, enhanceDiagrams } from './markdown.js';
-import { isDailySummary, parseUpdates } from './updates-model.js';
+import { parseUpdates } from './updates-model.js';
 
-export function renderUpdates(dataset, app) {
+export function renderUpdates(dataset, doc, app) {
   document.title = '업데이트 · jaywapp wiki';
   document.body.classList.add('updates-view');
-  const doc = dataset.documents.find(isDailySummary);
   const paths = new Set(dataset.documents.map(item => item.path));
   const entries = parseUpdates(doc?.markdown);
   const makeUrl = (path, hash = '') => path === 'SUMMARY.md' ? `/?page=updates${hash}` : `/?doc=${encodeURIComponent(path || 'README.md')}${hash}`;
