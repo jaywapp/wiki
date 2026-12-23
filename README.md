@@ -28,6 +28,7 @@
 - [ai/](ai/README.md) — AX / AI 통합 인덱스
 - [ai/news/](ai/news/) — AI·에이전트 생태계 소식과 업데이트
 - [ai/tips/](ai/tips/) — 설정, 운영, 토큰·비용 최적화, 문제 해결
+- [Claude Code 세션의 고정 비용 재기와 줄이기](ai/tips/claude-code-session-fixed-cost.md) — 첫 요청에 실리는 지시 파일·에이전트·스킬·MCP 도구 이름을 새 프로세스로 재는 법, 측정으로 확인한 동작, 줄이는 순서
 - [ai/harness/](ai/harness/) — Claude/Codex 등 모델·에이전트 실행 하니스와 워크플로우
 - [Claude Code 다중 세션 운영](ai/harness/claude-code-multi-session-lead-worker.md) — 팀장·담당자 세션 구조, wt 실행 패턴, 환경 변수·신뢰·메시지 함정
 - [station 허브 조립 설명서](ai/harness/station-hub-first-day-guide.md) — 허브에서 처음 일하는 사람용. 폴더 구성, 금지 사항, 과업 세션 8단계를 그림과 순서로 정리
