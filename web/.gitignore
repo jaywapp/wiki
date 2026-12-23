@@ -3,6 +3,7 @@ dist/
 .content-cache/
 .vercel/
 public/content.json
+public/data/
 public/link-report.json
 
 .vercel
