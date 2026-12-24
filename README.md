@@ -12,6 +12,7 @@
 - [github/repo-structure.md](github/repo-structure.md) — GitHub 레포지토리 구조 및 역할
 - [git/monorepo-subtree.md](git/monorepo-subtree.md) — Git Subtree로 모노레포 구성하기
 - [tools/](tools/) — 개발 도구 및 트러블슈팅
+- [ffmpeg 무손실 분할과 촬영 시각 유지](tools/ffmpeg-lossless-split-keep-capture-time.md) — 재압축 없이 60초 미만으로 나누기, segment muxer가 키프레임 하나 뒤에서 자르는 함정, 패킷 검증
 - [dotnet/](dotnet/) — .NET / WPF
 - [teamcity/](teamcity/) — TeamCity / CI·CD
 - [ue5/](ue5/) — Unreal Engine 5 / 빌드 환경
